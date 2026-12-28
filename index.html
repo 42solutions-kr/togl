@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Togl — Mac 한영전환</title>
+  <meta name="description" content="캡스락이 대문자로 새지 않게, 원격 접속에서도 막히지 않게. Mac용 한영전환 도우미.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="Togl — Mac 한영전환">
+  <meta property="og:description" content="캡스락이 대문자로 새지 않게, 원격 접속에서도 막히지 않게. Mac용 한영전환 도우미.">
+  <meta property="og:url" content="https://42solutions-kr.github.io/togl/">
+  <meta property="og:image" content="https://42solutions-kr.github.io/togl/Resources/app-icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0c0e">
+  <style>
+    :root{--blue:#0a84ff;--light-blue:#007aff;--night:#0b0c0e;--paper:#f7f7f8;--ink:#111318;--muted:#686c75;--line:rgba(17,19,24,.14);--page:min(1180px,calc(100% - 48px))}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",Pretendard,system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input{font:inherit}button{border:0}img{display:block;max-width:100%}:focus-visible{outline:3px solid rgba(10,132,255,.62);outline-offset:4px}
+    .skip{position:fixed;top:12px;left:12px;z-index:99;padding:10px 14px;border-radius:10px;background:#fff;transform:translateY(-160%)}.skip:focus{transform:none}
+    .wrap{width:var(--page);margin-inline:auto}.hero{position:relative;min-height:100svh;overflow:hidden;color:#fff;background:var(--night);isolation:isolate}.hero:before{content:"";position:absolute;width:min(74vw,900px);aspect-ratio:1;right:-12vw;top:4vh;z-index:-2;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.32),rgba(10,132,255,.09) 43%,transparent 70%);filter:blur(7px)}.hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(#000,transparent 86%)}
+    nav{height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:760}.brand img{width:38px;height:38px;border-radius:10px;box-shadow:0 12px 30px #0006}.nav-links{display:flex;align-items:center;gap:24px;color:#ffffffad;font-size:14px;font-weight:650}.nav-links a:hover{color:#fff}.nav-download{padding:11px 17px;border:1px solid #ffffff33;border-radius:999px;color:#fff}
+    .hero-grid{min-height:calc(100svh - 84px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(380px,.95fr);align-items:center;gap:clamp(54px,8vw,120px);padding:54px 0 94px}.meta,.kicker{margin:0 0 22px;font-size:12px;font-weight:760;letter-spacing:.16em;text-transform:uppercase}.meta{color:#ffffff85}.kicker{color:var(--light-blue)}h1{margin:0;font-size:clamp(54px,7.2vw,104px);line-height:1.08;letter-spacing:-.055em;font-weight:820}h1 .en{display:block;margin-top:24px;color:var(--blue);font-size:clamp(17px,1.7vw,24px);line-height:1.2;letter-spacing:.14em;text-transform:uppercase;font-weight:690}.hero-copy{max-width:650px;margin:32px 0 0;color:#ffffffb8;font-size:clamp(18px,1.8vw,23px);line-height:1.62}.hero-copy strong{color:#fff}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}.button{min-height:54px;padding:0 23px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer;font-weight:760;transition:transform .2s}.button:hover{transform:translateY(-2px)}.primary{background:var(--blue);color:#fff;box-shadow:0 16px 38px rgba(10,132,255,.25)}.ghost{color:#fff;border:1px solid #ffffff33;background:#ffffff0d}.hero-note{margin:15px 0 0;color:#ffffff70;font-size:13px}
+    .capsule-stage{position:relative;display:grid;place-items:center;align-content:center;gap:26px;min-height:450px}.capsule-stage:before{content:"";position:absolute;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(65,148,239,.3),transparent 65%);filter:blur(18px)}.capsule{position:relative;width:min(100%,500px);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid rgba(0,0,0,.22);border-radius:999px;background:#f0f0f1;box-shadow:0 22px 46px #0006,0 3px 8px #0003;container-type:inline-size}.capsule-side{min-height:176px;display:grid;place-items:center;align-content:center;gap:9px;border-radius:999px;color:#555;font-size:27px;font-weight:730}.capsule-side.active{color:#fff;background:#4395ee}.language-glyph{width:62px;height:62px;display:grid;place-items:center;border-radius:8px;background:#555;color:#fff;font-size:43px;line-height:1;font-weight:730}.capsule-side.active .language-glyph{background:#fff;color:#3188e8}.language-glyph.ko{font-size:39px}.language-label{display:block}.hero-seo{position:relative;width:min(100%,500px);padding:20px 22px;border:1px solid #ffffff1f;border-radius:20px;color:#ffffff9e;background:#0b0c0eb8;box-shadow:0 18px 42px #0003;backdrop-filter:blur(14px);font-size:14px;line-height:1.65}.hero-seo strong{color:#fff}.hero-seo p{margin:0}.hero-seo p+p{margin-top:8px}.hero-seo-title{color:#6cb7ff!important;font-size:12px;font-weight:760;letter-spacing:.08em}.caption{position:absolute;right:4%;bottom:1%;color:#ffffff66;font-size:11px;letter-spacing:.14em;text-transform:uppercase}@container(max-width:390px){.capsule-side{min-height:108px}.capsule-side .language-label{display:none}.capsule-side .language-glyph{width:60px;height:60px}}
+    .capsule{border-color:rgba(0,0,0,.25);box-shadow:0 8px 15px rgba(0,0,0,.2),0 1px 3px rgba(0,0,0,.16)}.capsule-side{min-height:156px}.capsule-side.active{background:#087cf2}.capsule .language-glyph{background:#1c1c1e}.capsule-side.active .language-glyph{background:#fff;color:#0874df}
+    .section{padding:clamp(90px,11vw,150px) 0;border-bottom:1px solid var(--line)}.section-grid{display:grid;grid-template-columns:minmax(0,1fr)}h2{margin:0;font-size:clamp(38px,5.2vw,72px);line-height:1.08;letter-spacing:-.045em;font-weight:800}.copy{max-width:720px;margin-top:30px;color:var(--muted);font-size:clamp(17px,1.6vw,21px);line-height:1.76}.copy p{margin:0 0 18px}.copy strong{color:var(--ink)}
+    .demo{margin-top:52px;min-height:290px;overflow:hidden;border:1px solid var(--line);border-radius:30px;background:#fff;box-shadow:0 25px 70px rgba(15,20,30,.06)}.demo-bar{height:48px;display:flex;align-items:center;gap:7px;padding:0 18px;border-bottom:1px solid var(--line);background:#f1f2f4}.dot{width:10px;height:10px;border-radius:50%;background:#c9cbd0}.problem-content{padding:clamp(28px,5vw,64px)}.typing-meta{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-bottom:28px}.input-state{flex:none;min-width:42px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:#f7f7f8;font-size:16px;font-weight:760;text-align:center;transition:.25s}.input-state.is-wrong{color:#fff;border-color:var(--light-blue);background:var(--light-blue)}.typed{min-height:3.6em;font-size:clamp(26px,4.2vw,50px);line-height:1.2;letter-spacing:-.04em;font-weight:760}.typed-text.wrong{color:var(--light-blue)}.cursor{display:inline-block;width:.075em;height:.82em;margin-left:.06em;background:currentColor;vertical-align:-.04em;animation:blink .72s steps(1,end) infinite}@keyframes blink{50%{opacity:0}}
+    .caps-compare{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.caps-card{position:relative;min-width:0;min-height:440px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:0 25px 70px rgba(15,20,30,.06)}.caps-card-head{height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);color:var(--muted);background:#f1f2f4;font-size:13px;font-weight:720}.caps-card-head small{font-weight:550;text-align:right}.caps-scene{height:388px;padding:34px 24px 24px;display:flex;flex-direction:column;align-items:center}.magic-keyboard{position:relative;width:190px;height:112px;padding:15px 14px 21px;flex:none;border:1px solid #999ca1;border-radius:14px;background:linear-gradient(145deg,#aeb1b5 0%,#8b8e93 62%,#73767b 100%);box-shadow:inset 0 1px 1px #d5d7d9,0 13px 25px rgba(20,25,35,.24);transform-origin:center bottom}.magic-keyboard:before{content:"";position:absolute;inset:5px;border:1px solid #c7c9cc70;border-radius:9px;pointer-events:none}.caps-key{position:relative;width:100%;height:100%;display:block;border:2px solid #111214;border-radius:8px;color:#d5d5d7;background:linear-gradient(180deg,#292a2d 0%,#242528 72%,#1c1d20 100%);box-shadow:inset 0 1px 0 #45474b,0 3px 0 #0d0e10,0 5px 7px rgba(0,0,0,.42);font-weight:520}.caps-key:after{content:"";position:absolute;inset:-6px;border:3px solid transparent;border-radius:13px}.key-name{position:absolute;left:13px;bottom:10px;font-size:17px;line-height:1;letter-spacing:-.03em;font-weight:450;text-shadow:0 1px #000}.key-led{position:absolute;left:13px;top:11px;width:6px;height:6px;border:0;border-radius:50%;background:#686a6e;box-shadow:inset 0 1px 1px #111}.magic-keyboard.native{animation:nativeKey 6s ease-in-out infinite}.magic-keyboard.native .caps-key:after{animation:nativeProgress 6s linear infinite}.magic-keyboard.native .key-led{animation:lockLed 6s ease infinite}.magic-keyboard.togl{animation:toglKey 3s ease-in-out infinite}.magic-keyboard.togl .caps-key:after{animation:toglFlash 3s ease-out infinite}.magic-keyboard.togl .key-led{background:#686a6e}.caps-result{width:100%;margin-top:24px;display:grid;gap:10px}.caps-action{min-height:52px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:14px;color:var(--muted);background:#fafafa;font-size:13px;transition:color .3s,border-color .3s,background .3s}.caps-action strong{color:var(--ink);font-size:15px;transition:color .3s}.native-switch{animation:nativeSwitch 6s ease infinite}.native-lock{animation:nativeLock 6s ease infinite}.native-switch strong,.native-lock strong{animation:inherit}.caps-action.primary-result{color:#0878e5;border-color:#0a84ff38;background:#0a84ff0b}.caps-action.primary-result strong{color:var(--light-blue)}.caps-action.lock-off{color:#9a9da4;border-color:#dfe1e5;background:#f5f5f6}.caps-action.lock-off strong{color:#767980}.instant-switch{animation:instantSwitch 3s ease infinite}.caps-footnote{margin:14px 0 0;color:#92959d;font-size:11px;line-height:1.5;text-align:center}.instant-badge{margin-top:20px;padding:9px 14px;border-radius:999px;color:#fff;background:var(--light-blue);font-size:12px;font-weight:760;box-shadow:0 9px 20px rgba(0,122,255,.2);animation:instantBadge 3s ease infinite}@keyframes nativeKey{0%,12%,38%,52%,63%,100%{transform:translateY(0)}16%,30%,56%,84%{transform:translateY(5px)}}@keyframes nativeProgress{0%,13%,34%,53%,100%{border-color:transparent}16%,30%{border-color:#0a84ff transparent transparent #0a84ff}57%{border-color:#34c759 transparent transparent transparent}84%{border-color:#34c759}}@keyframes nativeSwitch{0%,12%,36%,100%{color:#686c75;border-color:rgba(17,19,24,.14);background:#fafafa}16%,31%{color:#0878e5;border-color:#0a84ff;background:#0a84ff0b}}@keyframes nativeLock{0%,52%,88%,100%{color:#686c75;border-color:rgba(17,19,24,.14);background:#fafafa}58%,84%{color:#248a3d;border-color:#34c759;background:#34c75912}}@keyframes lockLed{0%,54%,88%,100%{background:#686a6e;box-shadow:inset 0 1px 1px #111}59%,84%{background:#35c759;box-shadow:0 0 8px #34c759,inset 0 1px #ffffffa8}}@keyframes toglKey{0%,20%,48%,100%{transform:translateY(0)}24%,40%{transform:translateY(5px)}}@keyframes toglFlash{0%,20%,48%,100%{border-color:transparent;opacity:0}24%,42%{border-color:#0a84ff;opacity:1}}@keyframes instantSwitch{0%,20%,48%,100%{transform:scale(1)}25%,42%{transform:scale(1.025)}}@keyframes instantBadge{0%,20%,48%,100%{box-shadow:0 9px 20px rgba(0,122,255,.2)}25%,42%{box-shadow:0 9px 28px rgba(0,122,255,.5)}}
+    .magic-keyboard{width:162px;height:76px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}.magic-keyboard:before{display:none}.caps-key{border-width:2px}.caps-key:after{display:none}.magic-keyboard.native{animation:nativeTap 4.8s ease-in-out infinite}.magic-keyboard.native .key-led{animation:lockLedFast 4.8s ease infinite}.magic-keyboard.togl{animation:toglTapFast 1.6s cubic-bezier(.16,1,.3,1) infinite}.input-cycle{position:relative;width:64px;height:42px;margin-top:18px;display:grid;place-items:center;overflow:hidden;border:1px solid #d8dbe0;border-radius:13px;color:#fff;background:#202226;box-shadow:0 7px 16px rgba(20,25,35,.16);font-size:24px;font-weight:720}.input-cycle span{position:absolute;opacity:0;transform:translateY(7px) scale(.92)}.native-cycle .mode-lower{animation:modeNativeLower 4.8s infinite}.native-cycle .mode-upper{animation:modeNativeUpper 4.8s infinite}.native-cycle .mode-ko{animation:modeNativeKo 4.8s infinite}.togl-cycle .mode-lower{animation:modeToglLower 1.6s cubic-bezier(.16,1,.3,1) infinite}.togl-cycle .mode-ko{animation:modeToglKo 1.6s cubic-bezier(.16,1,.3,1) infinite}.mode-upper{color:#75e38d}.mode-ko{color:#63adff}.caps-result{margin-top:18px}.instant-badge{margin-top:10px;animation:instantBadge 1.6s ease infinite}.native-switch{animation:nativeSwitchFast 4.8s ease infinite}.native-lock{animation:nativeLockFast 4.8s ease infinite}.native-switch strong,.native-lock strong{animation:inherit}.instant-switch{animation:instantSwitch 1.6s ease infinite}@keyframes nativeTap{0%,8%,15%,37%,44%,59%,66%,80%,87%,100%{transform:translateY(0)}10%,12%,39%,41%,61%,63%,82%,84%{transform:translateY(4px)}}@keyframes toglTapFast{0%,38%,45%,88%,95%,100%{transform:translateY(0)}40%,43%,90%,93%{transform:translateY(4px)}}@keyframes modeNativeLower{0%,8%,84%,100%{opacity:1;transform:none}13%,80%{opacity:0;transform:translateY(-7px) scale(.92)}}@keyframes modeNativeUpper{0%,42%,64%,100%{opacity:0;transform:translateY(7px) scale(.92)}46%,59%{opacity:1;transform:none}}@keyframes modeNativeKo{0%,9%,80%,100%{opacity:0;transform:translateY(7px) scale(.92)}14%,38%,65%,79%{opacity:1;transform:none}43%,60%{opacity:0;transform:translateY(-7px) scale(.92)}}@keyframes modeToglLower{0%,43%,94%,100%{opacity:1;transform:translateY(0) scale(1)}46%,91%{opacity:0;transform:translateY(-5px) scale(.96)}}@keyframes modeToglKo{0%,43%,94%,100%{opacity:0;transform:translateY(5px) scale(.96)}46%,91%{opacity:1;transform:translateY(0) scale(1)}}@keyframes lockLedFast{0%,42%,64%,100%{background:#686a6e;box-shadow:inset 0 1px 1px #111}46%,59%{background:#35c759;box-shadow:0 0 8px #34c759,inset 0 1px #ffffffa8}}@keyframes nativeSwitchFast{0%,8%,37%,64%,80%,100%{color:#686c75;border-color:rgba(17,19,24,.14);background:#fafafa}13%,34%,68%,77%{color:#0878e5;border-color:#0a84ff;background:#0a84ff0b}}@keyframes nativeLockFast{0%,42%,64%,100%{color:#686c75;border-color:rgba(17,19,24,.14);background:#fafafa}46%,59%{color:#248a3d;border-color:#34c759;background:#34c75912}}
+    .caps-card{min-height:390px}.caps-card-head{height:64px;justify-content:center;padding:0 18px;color:var(--ink);font-size:21px;font-weight:800;letter-spacing:-.025em}.caps-scene{height:326px;padding:30px 24px 24px;justify-content:center}.input-cycle{width:70px;height:46px;margin-top:22px;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:34px;font-weight:760}.native-cycle span{color:#8e9299}.togl-cycle span{color:var(--light-blue)}
+    .remote{padding:14px;background:#17191d}.remote-screen{min-height:360px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-radius:20px;background:radial-gradient(circle at 70% 25%,rgba(10,132,255,.25),transparent 35%),#25282e}.remote-method{min-width:0;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;border:1px solid #ffffff17;border-radius:18px;background:#ffffff09}.remote-method:first-child{background:linear-gradient(145deg,#ffffff0c,#0a84ff14)}.remote-label{margin-bottom:10px;color:#ffffff7a;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.remote-method h3{margin:0;color:#fff;font-size:clamp(21px,2.3vw,30px);letter-spacing:-.035em}.remote-method p{margin:10px 0 0;color:#ffffff86;font-size:14px;line-height:1.55}.keys{display:flex;align-items:center;gap:8px;color:#fff;font-weight:730}.remote-keys{margin-top:14px}.key{min-width:48px;padding:13px 15px;border:1px solid #ffffff2e;border-radius:11px;background:#ffffff14;text-align:center;box-shadow:0 4px 0 #0005}.key-plus{color:#ffffff62}.remote-toggle{width:min(100%,240px);height:86px;padding:0;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid rgba(0,0,0,.25);border-radius:999px;background:#f1f1f2;box-shadow:0 14px 28px #0005;cursor:pointer;transition:transform .16s,box-shadow .16s}.remote-toggle:hover{transform:translateY(-2px);box-shadow:0 18px 34px #0006}.remote-toggle:active{transform:translateY(2px);box-shadow:0 9px 18px #0005}.remote-option{display:grid;place-items:center;border-radius:999px;transition:background .28s ease}.remote-option.active{background:#4395ee}.remote-toggle .language-glyph{width:47px;height:47px;border-radius:7px;font-size:33px;transition:color .28s,background .28s,transform .28s}.remote-toggle .language-glyph.ko{font-size:30px}.remote-option.active .language-glyph{background:#fff;color:#3188e8;transform:scale(1.04)}.remote-mode-badge{align-self:flex-start;padding:9px 13px;border:1px solid #0a84ff66;border-radius:999px;color:#6cb7ff;background:#0a84ff19;font-size:12px;font-weight:730}
+    .remote{padding:0;border:0;background:transparent;box-shadow:none}.remote-screen{min-height:390px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;border-radius:0;background:transparent}.remote-method{min-width:0;padding:0;display:flex;flex-direction:column;justify-content:flex-start;gap:0;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:0 25px 70px rgba(15,20,30,.06)}.remote-method:first-child{background:#fff}.remote-method-head{height:64px;display:grid;place-items:center;border-bottom:1px solid var(--line);color:var(--ink);background:#f1f2f4;font-size:21px;font-weight:800;letter-spacing:-.025em}.remote-method-scene{min-height:326px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center}.click-guide{margin:0 0 22px;color:var(--muted);font-size:15px}.click-input-state{height:46px;margin-top:24px;color:var(--light-blue);font-size:34px;line-height:46px;font-weight:760;transition:transform .18s,opacity .18s}.click-input-state.changing{opacity:.25;transform:translateY(-4px) scale(.95)}.shortcut-board{display:flex;align-items:flex-end;justify-content:center;gap:10px}.shortcut-plus{align-self:center;color:#a0a3a9;font-size:22px;font-weight:650}.shortcut-key{position:relative;height:70px;border:2px solid #111214;border-radius:8px;color:#d5d5d7;background:linear-gradient(180deg,#292a2d 0%,#242528 72%,#1c1d20 100%);box-shadow:inset 0 1px 0 #45474b,0 3px 0 #0d0e10,0 8px 14px rgba(0,0,0,.28);text-shadow:0 1px #000;transform-origin:center bottom;animation:remoteKeyTap 2.2s cubic-bezier(.16,1,.3,1) infinite}.shortcut-key.option{width:82px}.shortcut-key.caps{width:130px}.shortcut-key .main{position:absolute;left:12px;bottom:9px;font-size:17px}.shortcut-key .sub{position:absolute;left:12px;top:10px;color:#9b9da2;font-size:10px;letter-spacing:.02em}.shortcut-key .key-led{left:12px;top:10px}.shortcut-key.caps .main{font-size:16px}.remote-input-cycle{position:relative;width:70px;height:46px;margin-top:28px;display:grid;place-items:center;color:var(--light-blue);font-size:34px;font-weight:760}.remote-input-cycle span{position:absolute;opacity:0}.remote-input-cycle .mode-lower{animation:remoteModeLower 2.2s cubic-bezier(.16,1,.3,1) infinite}.remote-input-cycle .mode-ko{animation:remoteModeKo 2.2s cubic-bezier(.16,1,.3,1) infinite}@keyframes remoteKeyTap{0%,38%,46%,88%,96%,100%{transform:translateY(0)}40%,44%,90%,94%{transform:translateY(4px)}}@keyframes remoteModeLower{0%,42%,94%,100%{opacity:1;transform:none}47%,89%{opacity:0;transform:translateY(-5px) scale(.96)}}@keyframes remoteModeKo{0%,42%,94%,100%{opacity:0;transform:translateY(5px) scale(.96)}47%,89%{opacity:1;transform:none}}
+    .remote-toggle{width:min(100%,360px);height:118px;border-color:rgba(0,0,0,.25);box-shadow:0 7px 13px rgba(0,0,0,.2),0 1px 3px rgba(0,0,0,.14)}.remote-toggle:hover{transform:translateY(-1px);box-shadow:0 8px 15px rgba(0,0,0,.2),0 1px 3px rgba(0,0,0,.14)}.remote-toggle:active{transform:translateY(1px);box-shadow:0 4px 8px rgba(0,0,0,.18)}.remote-option{align-content:center;gap:6px;color:#202226;font-size:18px;font-weight:730}.remote-option.active{color:#fff;background:#087cf2}.remote-toggle .language-glyph{width:48px;height:48px;background:#1c1c1e;font-size:33px}.remote-option.active .language-glyph{background:#fff;color:#0874df}.remote-language-label{display:block;line-height:1}
+    .remote-apps{margin:22px 0 30px;display:flex;flex-wrap:wrap;gap:10px}.remote-app{min-height:54px;padding:8px 15px 8px 9px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:16px;color:var(--ink);background:#fff;box-shadow:0 8px 22px rgba(15,20,30,.05);font-size:14px;font-weight:730;transition:transform .18s,border-color .18s,box-shadow .18s}.remote-app:hover{transform:translateY(-2px);border-color:#0a84ff55;box-shadow:0 12px 28px rgba(10,132,255,.1)}.remote-app-icon{width:36px;height:36px;display:grid;place-items:center;overflow:hidden;border-radius:10px;color:#fff}.remote-app-icon svg{width:24px;height:24px}.remote-app-icon.rustdesk{background:#1f75e8}.remote-app-icon.parsec{background:#5c48d7}.remote-app-icon.screens{background:linear-gradient(145deg,#35a7ff,#0878e5)}.remote-app-arrow{color:#a0a3a9;font-size:12px}
+    .hud-comparison{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.compare-card{position:relative;min-height:340px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:0 25px 70px rgba(15,20,30,.06)}.compare-label{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);color:var(--muted);background:#f1f2f4;font-size:13px;font-weight:720}.compare-label small{font-weight:550}.compare-canvas{position:relative;height:292px;padding:34px 28px;background:linear-gradient(160deg,#fff,#f3f4f6)}.editor-lines{display:grid;gap:14px}.editor-line{height:10px;border-radius:999px;background:#dfe1e5}.editor-line:nth-child(1){width:78%}.editor-line:nth-child(2){width:56%}.editor-line:nth-child(3){width:68%}.editor-cursor{width:2px;height:22px;margin-top:12px;background:#222;animation:blink .72s steps(1,end) infinite}.typing-point{position:absolute;left:28px;top:126px;width:2px;height:22px}.typing-point .editor-cursor{margin:0}.default-state{position:absolute;left:50%;bottom:32px;width:30px;height:22px;display:grid;place-items:center;border-radius:999px;color:#fff;background:#0a84ff;box-shadow:0 4px 10px rgba(0,122,255,.2);font-size:11px;font-weight:750;opacity:0;transform:translate(-50%,5px)}.typing-point .default-state{top:28px;bottom:auto}.default-state.english{animation:defaultEnglish 9s infinite}.default-state.korean{animation:defaultKorean 9s infinite}.togl-hud-state{position:absolute;left:50%;top:54%;width:min(88%,360px);height:118px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid rgba(0,0,0,.22);border-radius:999px;background:#f0f0f1;opacity:0;transform:translate(-50%,-46%) scale(.96)}.togl-hud-state.english{animation:hudEnglish 9s infinite}.togl-hud-state.korean{animation:hudKorean 9s infinite}.hud-side{display:grid;place-items:center;align-content:center;gap:6px;border-radius:999px;color:#555;font-size:17px;font-weight:730}.hud-side.active{color:#fff;background:#4395ee}.hud-side .language-glyph{width:43px;height:43px;border-radius:6px;font-size:29px}.hud-side .language-glyph.ko{font-size:27px}.hud-side.active .language-glyph{background:#fff;color:#3188e8}.compare-caption{position:absolute;left:0;right:0;bottom:13px;color:var(--muted);text-align:center;font-size:12px}.compare-caption strong{color:var(--light-blue)}@keyframes defaultEnglish{0%,5%,34%,100%{opacity:0;transform:translate(-50%,5px)}10%,25%{opacity:1;transform:translate(-50%,0)}}@keyframes defaultKorean{0%,48%,82%,100%{opacity:0;transform:translate(-50%,5px)}55%,73%{opacity:1;transform:translate(-50%,0)}}@keyframes hudEnglish{0%,5%,34%,100%{opacity:0;transform:translate(-50%,-46%) scale(.96)}10%,28%{opacity:1;transform:translate(-50%,-50%) scale(1)}}@keyframes hudKorean{0%,48%,82%,100%{opacity:0;transform:translate(-50%,-46%) scale(.96)}55%,76%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+    .story{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;padding:clamp(32px,5vw,62px);border-radius:30px;background:var(--night);color:#fff}.story .kicker{color:var(--blue)}.story h2{max-width:770px}.story p{max-width:680px;margin:24px 0 0;color:#ffffffa3;font-size:18px;line-height:1.7}.story-link{color:#ffffff61;font-weight:760;white-space:nowrap;cursor:not-allowed}
+    .download{padding:clamp(90px,11vw,150px) 0;color:#fff;background:var(--night)}.download-head{display:grid;grid-template-columns:1fr .8fr;gap:60px;align-items:end}.download .kicker{color:var(--blue)}.download-summary{color:#ffffff9e;line-height:1.7}.requirements{margin:36px 0 0;padding:0;display:grid;gap:14px;list-style:none;color:#ffffffad}.requirements li{position:relative;padding-left:22px;line-height:1.6}.requirements li:before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--blue)}.trigger{margin-top:40px;display:none}.trigger[aria-expanded=true] .closed,.trigger[aria-expanded=false] .open{display:none}.download-panel{display:none;margin-top:40px}.download-panel.opened{display:block;animation:reveal .35s ease both}@keyframes reveal{from{opacity:0;transform:translateY(10px)}}.gate-intro{max-width:720px;margin-bottom:28px}.gate-intro h3{margin:0;font-size:clamp(26px,3.6vw,42px);letter-spacing:-.035em}.gate-intro p{margin:18px 0 0;color:#ffffff9e;line-height:1.7}.gate-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.gate-card{min-height:380px;padding:clamp(26px,4vw,42px);display:flex;flex-direction:column;border:1px solid #ffffff1f;border-radius:26px;background:#131519}.gate-card h4{margin:0;font-size:25px}.gate-card>p{color:#ffffff94;line-height:1.65}.gate-card .button{width:100%;margin-top:auto}.email{width:100%;min-height:52px;margin-top:16px;padding:0 16px;color:#ffffff73;border:1px solid #ffffff1f;border-radius:13px;background:#ffffff0d}.consent{margin-top:15px;display:flex;gap:10px;align-items:flex-start;color:#ffffff85;font-size:13px;line-height:1.5}details{margin-top:12px;color:#ffffff7a;font-size:12px;line-height:1.65}summary{cursor:pointer}.consent-table{width:100%;margin-top:12px;border-collapse:collapse}.consent-table th,.consent-table td{padding:8px 0;vertical-align:top;border-top:1px solid #ffffff14;text-align:left}.consent-table th{width:90px;color:#ffffffb3}.locked{width:100%;margin-top:auto;opacity:.48;cursor:not-allowed;pointer-events:none;background:#fff;color:var(--night);box-shadow:none}.same{margin:20px 0 0;color:#ffffff80;text-align:center;font-size:14px}.notice{margin-top:24px;padding:17px 20px;border:1px solid #ffffff1f;border-radius:16px;color:#ffffff9e;background:#ffffff0a;font-size:14px;line-height:1.6}.notice strong{color:#fff}
+    footer{color:#ffffff75;background:var(--night);border-top:1px solid #ffffff14}.fineprint{padding:30px 0 4px;font-size:13px;line-height:1.72}.fineprint-title{margin:0 0 14px;color:#6cb7ff;font-size:12px;font-weight:760;letter-spacing:.08em}.fineprint ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:900px}.fineprint li{position:relative;padding-left:14px}.fineprint li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#ffffff40}.fineprint strong{color:#ffffffc9;font-weight:650}.footer{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:30px;font-size:13px}.footer-links{display:flex;gap:20px}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding-top:70px}.capsule-stage{min-height:330px}.section-grid,.download-head{grid-template-columns:1fr}.gate-grid{grid-template-columns:1fr}.gate-card{min-height:340px}}
+    @media(max-width:640px){:root{--page:min(100% - 32px,1180px)}nav{height:72px}.nav-links a:not(.nav-download){display:none}.hero-grid{min-height:calc(100svh - 72px);gap:42px;padding-top:42px}h1{font-size:clamp(50px,15vw,72px)}.capsule-stage{min-height:260px}.capsule-side{min-height:112px}.letter{font-size:38px}.caption{display:none}.section{padding:80px 0}.section-grid{gap:32px}.demo,.story{border-radius:22px}.caps-compare,.hud-comparison,.remote-screen{grid-template-columns:1fr}.remote-screen{min-height:300px;padding:0;gap:8px}.remote-method{padding:0;gap:0}.remote-method-head{height:56px;font-size:18px}.remote-method-scene{min-height:260px;padding:16px 8px}.remote-toggle{height:92px}.remote-toggle .language-glyph{width:39px;height:39px;font-size:27px}.remote-toggle .language-glyph.ko{font-size:25px}.remote-language-label{font-size:13px}.shortcut-board{gap:5px}.shortcut-key{height:58px}.shortcut-key.option{width:56px}.shortcut-key.caps{width:78px}.shortcut-key .sub{left:8px;font-size:8px}.shortcut-key .main,.shortcut-key.caps .main{left:8px;font-size:14px}.shortcut-key .key-led{left:8px}.shortcut-plus{font-size:15px}.story{grid-template-columns:1fr}.footer{padding:24px 0;align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.default-state.english,.togl-hud-state.english{display:none}.default-state.korean{opacity:1;transform:translate(-50%,0)}.togl-hud-state.korean{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="hero" id="top">
+    <nav class="wrap" aria-label="주요 메뉴">
+      <a class="brand" href="#top" aria-label="Togl 첫 화면"><img src="Resources/app-icon.png" alt=""><span>Togl</span></a>
+      <div class="nav-links"><a href="#capslock">기능</a><a href="#remote">원격 모드</a><a href="#story">만든 이야기</a><a href="https://42solutions.kr/togl-guide/" target="_blank" rel="noopener">사용설명서</a><a class="nav-download" href="#download">내려받기</a></div>
+    </nav>
+    <div class="wrap hero-grid">
+      <div>
+        
+        <h1>Togl<br>스트레스 없는 MacOS 한영전환<span class="en">캡스락 감옥에서 탈출하기· MacOS 26 이상 · 무료</span></h1>
+        <p class="hero-copy">대문자 잠금 없는 한영전환, 원격 접속 상태에서 마우스 클릭과 단축키로 한영전환</p>
+        <div class="actions"><a class="button primary" href="#download">무료 다운로드</a><a class="button ghost" href="#story">만든 이야기 →</a></div>
+        <p class="hero-note">MacOS 26 이상 · 무료</p>
+      </div>
+      <div class="capsule-stage" aria-label="Togl의 영문과 한글 전환 캡슐 미리보기">
+        <div class="capsule"><div class="capsule-side"><span class="language-glyph">a</span><span class="language-label">English</span></div><div class="capsule-side active"><span class="language-glyph ko">가</span><span class="language-label">한글</span></div></div>
+        <aside class="hero-seo" aria-label="Togl 주요 기능">
+          <p class="hero-seo-title">MacOS 한영전환 유틸리티</p>
+          <p>캡스락 키의 대문자 잠금 기능 때문에 발생하는 <strong>한영전환 오입력</strong>을 줄이세요.</p>
+          <p>선택한 <strong>입력 언어</strong>를 바로 확인하세요.</p>
+          <p><strong>원격 접속</strong>*에서 마우스와 단축키로 편리하게 한영전환하세요.</p>
+          <p><small>*Parsec, RustDesk 등</small></p>
+        </aside>
+        
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section" id="problem"><div class="wrap section-grid"><div>
+      <p class="kicker">MacOS 한영전환의 문제점</p><h2>한글 대신 영어 대문자가 입력되거나 한영전환이 느린 경우가 있지 않나요?</h2>
+      <div class="copy"><p>MacOS는 캡스락 키를 한영전환에 이용합니다. 문제는 캡스락 키의 대문자 잠금 역할이 한영전환을 방해하는 데 있습니다. 조금 길게 누르면 영어 대문자 입력 상태로 바뀌기 때문이죠. 빠르게 한영전환을 하다보면 의도하지 않은 딜레이도 생겨납니다.</p></div>
+      <div class="demo typing-demo" aria-label="오후 3시에 H3 회의실에서 IR 피칭과 HR 보고가 예정되어 있습니다를 입력하면서 한영과 대소문자 상태가 계속 어긋나 여러 번 지우고 다시 쓰는 애니메이션"><div class="demo-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="problem-content"><div class="typing-meta"><span class="input-state" aria-hidden="true">A</span></div><div class="typed" aria-hidden="true"><span class="typed-text"></span><span class="cursor"></span></div></div></div>
+    </div></div></section>
+    <section class="section" id="visible"><div class="wrap section-grid"><div>
+      <p class="kicker">HUD 모드</p><h2>지금 선택한 입력기가 무엇인지 확실히 보여줍니다.</h2>
+      <div class="copy"><p>HUD 모드는 한영전환시 어떤 입력기가 선택되었는지 표시합니다. 입력 전에 입력기를 확인하면 오타도 줄어들고 시간도 절약되죠.</p></div>
+      <div class="hud-comparison" aria-label="MacOS 기본 한영전환 표시와 Togl HUD 비교 애니메이션">
+        <div class="compare-card">
+          <div class="compare-label"><span>MacOS 기본 표시</span><small>작게 · 짧게</small></div>
+          <div class="compare-canvas">
+            <div class="editor-lines" aria-hidden="true"><span class="editor-line"></span><span class="editor-line"></span><span class="editor-line"></span></div>
+            <span class="typing-point" aria-hidden="true"><span class="editor-cursor"></span><span class="default-state english">A</span><span class="default-state korean">가</span></span>
+            <div class="compare-caption">커서 아래에 작게 표시</div>
+          </div>
+        </div>
+        <div class="compare-card">
+          <div class="compare-label"><span>Togl HUD 모드</span><small>크게 · 2초간</small></div>
+          <div class="compare-canvas">
+            <div class="editor-lines" aria-hidden="true"><span class="editor-line"></span><span class="editor-line"></span><span class="editor-line"></span><span class="editor-cursor"></span></div>
+            <div class="togl-hud-state english" aria-hidden="true"><span class="hud-side active"><span class="language-glyph">a</span><span>English</span></span><span class="hud-side"><span class="language-glyph ko">가</span><span>한글</span></span></div>
+            <div class="togl-hud-state korean" aria-hidden="true"><span class="hud-side"><span class="language-glyph">a</span><span>English</span></span><span class="hud-side active"><span class="language-glyph ko">가</span><span>한글</span></span></div>
+            <div class="compare-caption"><strong>화면 가운데</strong>에서 바로 확인</div>
+          </div>
+        </div>
+      </div>
+    </div></div></section>
+    <section class="section" id="capslock"><div class="wrap section-grid"><div>
+      <p class="kicker">한영전환 전용으로</p><h2>대문자 잠금 기능을 끄고, 한영전환 전용으로 사용하세요.</h2>
+      <div class="copy"><p>클릭 한번으로 캡스락 키를 F18로 바꾸고 한영전환 기능을 지정합니다. 기계식 키보드 사용자들이 대문자 잠금 기능을 우회하기 위해 사용하던 방법을 클릭 한번으로 이용하세요.</p><p>대문자 잠금이 필요하면 쉽게 되돌릴 수 있어요.</p></div>
+      <div class="caps-compare" aria-label="MacOS 기본 캡스락과 Togl 전용키의 한영전환 방식 비교">
+        <div class="caps-card">
+          <div class="caps-card-head"><span>MacOS 기본</span></div>
+          <div class="caps-scene">
+            <div class="magic-keyboard native" aria-hidden="true"><div class="caps-key"><span class="key-name">한/A</span><i class="key-led"></i></div></div>
+            <div class="input-cycle native-cycle" aria-label="영문 소문자, 한글, 영문 대문자가 불규칙하게 전환됨"><span class="mode-lower">a</span><span class="mode-upper">A</span><span class="mode-ko">한</span></div>
+          </div>
+        </div>
+        <div class="caps-card">
+          <div class="caps-card-head"><span>Togl</span></div>
+          <div class="caps-scene">
+            <div class="magic-keyboard togl" aria-hidden="true"><div class="caps-key"><span class="key-name">한/A</span><i class="key-led"></i></div></div>
+            <div class="input-cycle togl-cycle" aria-label="영문 소문자와 한글만 빠르게 전환됨"><span class="mode-lower">a</span><span class="mode-ko">한</span></div>
+          </div>
+        </div>
+      </div>
+    </div></div></section>
+    <section class="section" id="remote"><div class="wrap section-grid"><div>
+      <p class="kicker">원격 접속에서도</p><h2>리모트 데스크탑 연결에도 단축키로 한영전환 하세요.</h2>
+      <div class="copy"><p>RustDesk, Parsec, Screens 등 GUI 방식의 원격 접속 상태에서는 캡스락 키를 이용한 한영전환이 제한됩니다. Togl을 클릭하거나 리모트 모드를 선택해 단축키(옵션키 + 캡스락키)로 한영전환 해보세요. (원격 기기에도 Togl 설치가 필요합니다.)</p>
+        <div class="remote-apps" aria-label="대표적인 리모트 데스크탑 솔루션">
+          <a class="remote-app" href="https://www.rustdesk.com/" target="_blank" rel="noopener noreferrer"><span class="remote-app-icon rustdesk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5h9a5 5 0 0 1 0 10H9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 10 5 15l4 4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>RustDesk</span><span class="remote-app-arrow">↗</span></a>
+          <a class="remote-app" href="https://parsec.app/" target="_blank" rel="noopener noreferrer"><span class="remote-app-icon parsec" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4a8 8 0 1 0 8 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M12 9a3 3 0 1 1-3 3" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span><span>Parsec</span><span class="remote-app-arrow">↗</span></a>
+          <a class="remote-app" href="https://apps.apple.com/us/app/screens-5-vnc-remote-desktop/id1663047912?platform=mac" target="_blank" rel="noopener noreferrer"><span class="remote-app-icon screens" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="2.2"/><path d="M9 21h6m-3-4v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>Screens</span><span class="remote-app-arrow">↗</span></a>
+        </div>
+        <p><strong>방법 1.</strong> <strong>마우스 클릭:</strong> Togl을 <strong>항상 표시 모드</strong>로 지정한 상태에서 마우스 클릭으로 입력기를 전환하세요.</p><p><strong>방법 2.</strong> <strong>한/영 전환 키 모드</strong>를 <strong>원격 모드</strong>로 전환하고 <strong>옵션키 + 캡스락키</strong>로 입력기를 전환 하세요.</p></div>
+      <div class="demo remote" aria-label="원격 접속 중 Togl로 한영을 전환하는 두 가지 방법">
+        <div class="remote-screen">
+          <div class="remote-method">
+            <div class="remote-method-head">마우스 클릭</div>
+            <div class="remote-method-scene"><p class="click-guide">마우스를 클릭해보세요.</p><button class="remote-toggle" type="button" data-language="ko" aria-label="현재 한글 입력. 클릭하여 영어로 전환"><span class="remote-option"><span class="language-glyph">a</span><span class="remote-language-label">English</span></span><span class="remote-option active"><span class="language-glyph ko">가</span><span class="remote-language-label">한글</span></span></button><div class="click-input-state" aria-live="polite">한</div></div>
+          </div>
+          <div class="remote-method">
+            <div class="remote-method-head">단축키</div>
+            <div class="remote-method-scene" aria-label="옵션과 캡스락 키를 누르면 영문과 한글이 전환되는 애니메이션">
+              <div class="shortcut-board" aria-hidden="true"><div class="shortcut-key option"><span class="sub">option</span><span class="main">⌥</span></div><span class="shortcut-plus">+</span><div class="shortcut-key caps"><i class="key-led"></i><span class="main">한/A</span></div></div>
+              <div class="remote-input-cycle" aria-hidden="true"><span class="mode-lower">a</span><span class="mode-ko">한</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div></section>
+    <section class="section" id="story"><div class="wrap"><div class="story"><div><p class="kicker">Togl 개발 뒷이야기</p><h2>캡스락 감옥을 탈출하려고 Togl을 만들었습니다.</h2><p>구구절절한 탈출 이야기도 읽어보세요</p></div><span class="story-link" aria-disabled="true">글 읽기 → <small>(준비 중)</small></span></div></div></section>
+    <section class="download" id="download"><div class="wrap">
+      <div class="download-head"><div><p class="kicker">내려받기</p><h2>Togl 무료 다운로드</h2></div></div>
+      <ul class="requirements"><li>MacOS 26 이상 · Apple 공증 완료</li><li>무료</li></ul>
+      <div class="download-panel opened" id="download-options">
+        <div class="gate-grid">
+          <section class="gate-card" aria-labelledby="direct-title"><h4 id="direct-title">지금 다운로드</h4><p>최신 판 DMG를 바로 받아요. 연 다음 Togl을 응용 프로그램 폴더로 옮기고 실행하세요.</p><a class="button primary" href="https://github.com/42solutions-kr/togl/releases/latest/download/Togl.dmg">내려받기 (DMG)</a></section>
+          <section class="gate-card" aria-labelledby="coffee-title"><h4 id="coffee-title">커피 한 잔 사주기</h4><p>Buy Me a Coffee로 개발자에게 커피 한 잔 사주시면 앱 업데이트에 힘이 됩니다.</p><a class="button primary" href="https://buymeacoffee.com/42solutions/e/584545" target="_blank" rel="noopener noreferrer">Buy Me a Coffee ($5)</a></section>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <footer>
+    <section class="wrap fineprint" aria-label="자세한 조건">
+      <p class="fineprint-title">자세한 조건</p>
+      <ul>
+<li><strong>권한</strong> — Togl은 시스템 권한을 요구하지 않습니다. 다만 캡스락이 켜진 상태에서 한영전환을 하면 MacOS가 <strong>입력 모니터링</strong> 허용을 묻는 창을 띄웁니다. 허용하지 않아도 한영전환·메뉴바 표시·키 설정은 그대로 됩니다 — 전환할 때 캡스락이 저절로 꺼지는 것만 동작하지 않습니다. 한 번 거부하면 다시 묻지 않으므로, 나중에 켜시려면 시스템 설정 → 개인정보 보호 및 보안 → 입력 모니터링에서 직접 켜 주세요.</li>
+<li><strong>지원 OS</strong> — MacOS 26 이상에서 확인했습니다. 그보다 낮은 버전에서도 설치가 막히지는 않지만 저희가 확인하지 못했습니다 — 동작하지 않을 수 있습니다.</li>
+<li><strong>되돌리기</strong> — 메뉴 → <strong>한/영 전환 키 모드</strong> → <strong>설정 되돌리기 (Togl 설정 이전으로 되돌림)</strong>으로 한영전환 키를 원래 값으로 돌릴 수 있습니다. 적용에 3–6초 걸립니다. 캡스락 리매핑은 이 메뉴로 풀리지 않습니다 — 그 줄은 <strong>대문자 고정 사용함 (시스템)</strong>입니다.</li>
+<li><strong>전용키로 쓰는 동안</strong> — 캡스락이 한영전환만 하므로 대문자 잠금은 동작하지 않습니다. 한영전환 키는 하나만 쓸 수 있고, <strong>다음 입력 소스</strong> 단축키도 함께 꺼집니다 — 입력 소스를 셋 이상 쓰시면 그 단축키를 잃습니다(설정값은 남아 시스템 설정에서 다시 켜실 수 있습니다). 리매핑은 연결된 모든 키보드에 걸립니다.</li>
+<li><strong>앱을 끄거나 재부팅하면</strong> — 캡스락 리매핑이 풀립니다. 설정은 남아 다음 실행에서 다시 걸리지만, 메뉴의 <strong>로그인할 때 자동으로 열기</strong>를 켜 두면 로그인할 때 Togl이 저절로 열립니다(1.2부터). 꺼 두셨다면 재부팅 뒤 Togl을 직접 실행해 주세요.</li>
+<li><strong>원격으로 쓰실 때</strong> — 내 쪽과 접속 대상 쪽이 서로 다른 설정을 씁니다 — 양쪽에 설치하시면 가장 간단합니다. 캡스락 전용키는 원격 접속에서는 적용되지 않습니다. 설치 대수에 제한이 없습니다 — 기기를 늘려도 추가 비용은 없습니다.</li>
+<li><strong>커피 한 잔 사주기</strong> — 결제는 Buy Me a Coffee에서 이루어지고, 그 정보는 Buy Me a Coffee에 남습니다. 앱은 이 페이지에서 그대로 무료로 받으실 수 있습니다.</li>
+<li><strong>기록이 남는 곳</strong> — 이 페이지와 내려받기는 GitHub가 제공하며, GitHub의 접속 기록이 남습니다. 앱에서 업데이트를 확인하실 때는 42solutions.kr 서버에 접속 기록(IP·시각)이 남습니다. 앱은 기기 정보를 보내지 않습니다.</li>
+<li><strong>메뉴바 전용 앱</strong> — Dock과 앱 스위처에는 나타나지 않습니다. 종료는 메뉴의 <strong>Quit Togl</strong>입니다.</li>
+
+      </ul>
+    </section>
+    <div class="wrap footer"><span>© 2026 Togl · Mac 한영전환 도우미</span><div class="footer-links"><a href="#top">맨 위로</a><span><a href="https://github.com/42solutions-kr/togl/issues">문의·제보 (GitHub Issues)</a></span></div></div></footer>
+  <script>
+
+    const remoteToggle=document.querySelector('.remote-toggle');
+    const clickInputState=document.querySelector('.click-input-state');
+    remoteToggle.addEventListener('click',()=>{
+      const nextLanguage=remoteToggle.dataset.language==='ko'?'en':'ko';
+      remoteToggle.dataset.language=nextLanguage;
+      const options=remoteToggle.querySelectorAll('.remote-option');
+      options[0].classList.toggle('active',nextLanguage==='en');
+      options[1].classList.toggle('active',nextLanguage==='ko');
+      remoteToggle.setAttribute('aria-label',nextLanguage==='ko'?'현재 한글 입력. 클릭하여 영어로 전환':'현재 영어 입력. 클릭하여 한글로 전환');
+      clickInputState.classList.add('changing');
+      setTimeout(()=>{clickInputState.textContent=nextLanguage==='ko'?'한':'a';clickInputState.classList.remove('changing')},90);
+    });
+
+    const typedText=document.querySelector('.typed-text');
+    const inputState=document.querySelector('.input-state');
+    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    const setPhase=(state,_note,isWrong=false)=>{
+      inputState.textContent=state;
+      inputState.classList.toggle('is-wrong',isWrong);
+    };
+    const type=async(text,speed=170)=>{for(const letter of text){typedText.textContent+=letter;await wait(speed)}};
+    const erase=async(speed=75,count=typedText.textContent.length)=>{while(count>0&&typedText.textContent){typedText.textContent=typedText.textContent.slice(0,-1);count--;await wait(speed)}};
+    async function playTypingMistake(){
+      while(true){
+        typedText.textContent='';
+        setPhase('A','한글을 쓰려고 한영전환합니다.');
+        await wait(900);
+        setPhase('한','천천히 문장을 입력하기 시작합니다.');
+        await type('오후 3시에 ',245);
+        await wait(700);
+
+        setPhase('a','H3 회의실 번호를 쓰려고 영어로 전환합니다.');
+        await type('h',330);
+        setPhase('a','대문자 H를 쓰려는데 소문자 h가 입력됐습니다.',true);
+        await wait(1250);
+        await erase(130,1);
+        await wait(600);
+
+        setPhase('한','대문자 H를 쓰려다 다시 한글로 전환됐습니다.',true);
+        await type('ㅗ',330);
+        await wait(1250);
+        await erase(130,1);
+        await wait(650);
+
+        setPhase('A','두 번 지우고 나서야 대문자 H를 입력했습니다.');
+        await type('H',330);
+        await wait(850);
+
+        setPhase('a','이제 회의실 번호 3을 이어 씁니다.');
+        await type('3',330);
+        await wait(600);
+
+        setPhase('한','한글로 돌아와 장소를 입력합니다.');
+        await type(' 회의실에서 ',245);
+        await wait(850);
+
+        setPhase('a','IR을 쓰려고 영어로 전환합니다.');
+        await type('ir',320);
+        setPhase('a','이번에도 소문자로 입력했습니다.',true);
+        await wait(1300);
+        await erase(130,2);
+        await wait(600);
+
+        setPhase('한','대문자를 켜려다 이번에는 “약”이 입력됐습니다.',true);
+        await type('약',330);
+        await wait(1300);
+        await erase(130,1);
+        await wait(650);
+
+        setPhase('A','다시 전환해서 IR을 입력합니다.');
+        await type('IR',320);
+        await wait(750);
+
+        setPhase('한','한글로 돌아와 문장을 이어 갑니다.');
+        await type(' 피칭과 ',245);
+        await wait(850);
+
+        setPhase('a','HR을 쓰려고 다시 영어로 전환합니다.');
+        await type('hr',320);
+        setPhase('a','또 소문자로 입력해서 지웁니다.',true);
+        await wait(1300);
+        await erase(130,2);
+        await wait(600);
+
+        setPhase('한','대문자를 켜려다 “혹”이 입력됐습니다.',true);
+        await type('혹',330);
+        await wait(1300);
+        await erase(130,1);
+        await wait(650);
+
+        setPhase('A','다시 전환해 HR을 입력합니다.');
+        await type('HR',320);
+        await wait(800);
+
+        setPhase('한','마지막으로 한글 문장을 마저 입력합니다.');
+        await type(' 보고가 예정되어 있습니다.',245);
+        await wait(3600);
+        await erase(95);
+        await wait(900);
+      }
+    }
+    if(reducedMotion){typedText.textContent='오후 3시에 h → ㅗ → H3 회의실에서 ir → 약 → IR 피칭과 hr → 혹 → HR 보고가 예정되어 있습니다.';setPhase('한','영문 약어를 쓸 때마다 지우고 다시 한영전환합니다.')}else{playTypingMistake()}
+  </script>
+</body>
+</html>
